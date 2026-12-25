@@ -1,0 +1,13 @@
+build/
+*.app/
+*.zip
+*.dSYM/
+*.o
+.DS_Store
+accounts.txt
+accounts.txt.*
+*.bak
+*.tmp
+*.interrupted
+.env
+.env.*
