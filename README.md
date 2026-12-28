@@ -8,15 +8,19 @@ AnchorPay is an educational financial simulator for macOS. Create local INR
 accounts, transfer simulated money and inspect matching debit and credit
 entries. Use fictional data and a disposable PIN. No real funds move.
 
+**New in [v1.1.0](RELEASE_NOTES.md)** — Choose a [portable data folder](#optional-portable-storage)
+with `--data-dir`. The account database is a local ledger file. AnchorPay
+does not host a public database or sync accounts between devices.
+
 ## Download & Install
 
-**Version 1.0 requires an Apple Silicon Mac running macOS 27.2 or later.**
+**Version 1.1.0 requires an Apple Silicon Mac running macOS 27.2 or later.**
 The ZIP includes the FLTK and OpenSSL runtime libraries. No Homebrew,
 compiler or separate library installation is needed.
 
 1. Open [GitHub Releases](https://github.com/vedaanth-arch/Financial-Transaction-Platform-/releases)
-   and download **AnchorPay-macOS.zip** under Assets. If the asset is missing,
-   the binary has not been published yet.
+   and download **AnchorPay-macOS.zip** from the **v1.1.0** assets when available.
+   Earlier versions do not support `--data-dir`.
 2. Double-click the ZIP in Finder. Drag **AnchorPay.app** into **Applications**.
 3. Open **AnchorPay** from Applications. Click **Create account** to begin.
 
@@ -64,10 +68,42 @@ their paths and signs the bundle locally.
 6. **History** lists entries newest first. Use **Older** and **Newer** for
    additional pages. Close and reopen the app to verify your saved balance.
 
+## Optional portable storage
+
+Opening AnchorPay normally from /Applications keeps your data in
+`~/Library/Application Support/AnchorPay/`. Use Finder’s **Go to Folder**
+to open it. To use another folder for one session, quit AnchorPay and
+launch the rebuilt app from Terminal. For example, with a mounted drive
+named My Drive, run
+
+```sh
+"/Applications/AnchorPay.app/Contents/MacOS/AnchorPay" --data-dir "/Volumes/My Drive/AnchorPay Data"
+```
+
+For a local build, use `./build/AnchorPay.app/Contents/MacOS/AnchorPay`
+as the executable. Both `--data-dir PATH` and `--data-dir=PATH` work.
+Relative paths start in Terminal’s working directory. Use an absolute path
+to reopen the same ledger each time. Launching without the flag returns
+to the default.
+
+AnchorPay creates missing folders. A new folder starts a separate ledger.
+To move an existing ledger, quit the app and copy the entire data folder,
+including `initialized` and backups. Select the copy with the flag and
+verify your balances. AnchorPay never merges stores or falls back to the
+default on a portable storage error. Keep the drive connected until you quit.
+
+**macOS permissions.** Application Support is normally writable by your
+account. Writing beside an app in /Applications may require administrator
+access. Choose a private folder where you can create, rename and delete
+files. macOS may prompt for access to Desktop, Documents, Downloads or
+removable drives. Review **System Settings → Privacy & Security → Files
+and Folders** or choose another writable location. See
+[Apple’s file access guide](https://support.apple.com/guide/security/secddd1d86a6/web).
+Anyone who can read the folder can read the ledger.
+
 ## Files and recovery
 
-The app uses `~/Library/Application Support/AnchorPay/accounts.txt`.
-Finder's Go to Folder accepts that path with the filename removed.
+The selected folder holds `accounts.txt`, its backups and temporary files.
 A new installation creates an empty file. An empty directory named
 `initialized` records that this location has already held a store.
 
@@ -102,7 +138,7 @@ type into the test windows. Run an individual suite with e.g.
 
 ## Code map
 
-- src/main.cpp chooses the data path and handles startup failures.
+- include/Startup.hpp selects and checks the store. src/main.cpp handles startup failures.
 - src/gui/Desktop.cpp creates screens and routes button callbacks.
 - src/validation/Input.cpp checks text, PINs, IDs and decimal amounts.
 - src/core contains accounts, money formatting, transactions and file storage.

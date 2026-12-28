@@ -2,15 +2,25 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-    <key>CFBundleIdentifier</key><string>io.github.vedaanth-arch.AnchorPay</string>
-    <key>CFBundleName</key><string>AnchorPay</string>
-    <key>CFBundleDisplayName</key><string>AnchorPay</string>
-    <key>CFBundleExecutable</key><string>AnchorPay</string>
-    <key>CFBundleIconFile</key><string>AnchorPay.icns</string>
-    <key>CFBundleShortVersionString</key><string>1.0</string>
-    <key>CFBundleVersion</key><string>1</string>
-    <key>CFBundlePackageType</key><string>APPL</string>
-    <key>LSApplicationCategoryType</key><string>public.app-category.education</string>
-    <key>NSHighResolutionCapable</key><true/>
+	<key>CFBundleDisplayName</key>
+	<string>AnchorPay</string>
+	<key>CFBundleExecutable</key>
+	<string>AnchorPay</string>
+	<key>CFBundleIconFile</key>
+	<string>AnchorPay.icns</string>
+	<key>CFBundleIdentifier</key>
+	<string>io.github.vedaanth-arch.AnchorPay</string>
+	<key>CFBundleName</key>
+	<string>AnchorPay</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.1.0</string>
+	<key>CFBundleVersion</key>
+	<string>2</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.education</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
 </dict>
 </plist>

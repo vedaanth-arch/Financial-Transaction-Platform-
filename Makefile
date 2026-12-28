@@ -5,7 +5,7 @@ FLAGS = -std=c++17 -Wall -Wextra -Wpedantic -pthread -Iinclude -I$(SSL)/include
 LIBS = -L$(SSL)/lib -lcrypto
 CORE = $(wildcard src/core/*.cpp src/security/*.cpp src/validation/*.cpp)
 GUI = $(wildcard src/gui/*.cpp)
-HEADERS = $(wildcard include/*/*.hpp)
+HEADERS = include/Startup.hpp $(wildcard include/*/*.hpp)
 FLTK = $(shell fltk-config --cxxflags)
 LINK = $(shell fltk-config --ldflags)
 APP = build/AnchorPay.app

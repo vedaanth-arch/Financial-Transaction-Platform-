@@ -334,3 +334,36 @@ Milestone 4 was approved. All five milestones are approved and complete (5/5).
   requires macOS 27.2 or later. It has no Apple notarization.
 - Build output, ZIP archives and local account data stay out of Git.
   See README.md for download, development and release instructions.
+
+## Optional portable storage — [x] Approved & Completed
+
+The five approved milestones remain unchanged. This follow-up uses the
+existing Accounts file path and keeps the ledger format unchanged.
+
+- Launch with `--data-dir PATH` or `--data-dir=PATH` to select a folder for
+  that session. Normal launches keep `~/Library/Application Support/AnchorPay/`.
+- The ledger, staging files, backups and initialized marker share the selected
+  directory. Startup errors never redirect writes to the default store.
+- README.md covers launching, copying a store and macOS folder permissions.
+
+### Verification
+
+The app rebuilt and passed signature verification. Foundation, transactions
+and storage passed under make test. The desktop suite failed during sandboxed
+GUI startup and passed separately with macOS window access. Storage tests used
+temporary folders to check default selection, spaces, relative paths, invalid
+options, isolation, backup creation, reopening and missing-ledger refusal.
+Physical removable drives and macOS permission prompts remain untested.
+
+### Owner approval gate
+
+Vedaanth explicitly approved portable storage on 2026-12-28 and authorized
+reinstallation and packaging for v1.1.0 (build 2).
+
+### v1.1.0 release verification
+
+Reinstalled build 2 in /Applications and rebuilt AnchorPay-macOS.zip.
+ZIP integrity and extracted bundle signature checks passed. The extracted
+bundle matched the installed copy. Two launches of the installed app with
+the same temporary `--data-dir` created and reopened the ledger and retained
+the initialized marker. GitHub publication is pending.

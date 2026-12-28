@@ -1,3 +1,4 @@
+#include "Startup.hpp"
 #include "core/Accounts.hpp"
 #include <atomic>
 #include <cassert>
@@ -30,6 +31,39 @@ int main() {
     const auto stamp = std::chrono::steady_clock::now().time_since_epoch().count();
     const auto folder = fs::temp_directory_path() / ("platform-" + std::to_string(stamp));
     if (!fs::create_directory(folder)) return 1;
+    const char* normal[] = {"AnchorPay"};
+    const auto standard = folder / "Library/Application Support/AnchorPay";
+    assert(dataDirectory(1, normal, folder.c_str()) == standard);
+    const auto portable = folder / "My Drive" / "Ledger";
+    const char* args[] = {"AnchorPay", "--data-dir", portable.c_str()};
+    const auto ledger = dataDirectory(3, args, nullptr) / "accounts.txt";
+    assert(ledger == portable / "accounts.txt");
+    assert(prepareStore(ledger));
+    {
+        Accounts bank(ledger);
+        fs::create_directory(portable / "initialized");
+        assert(bank.create("Asha", "0042", "10").id == "ACC1001");
+    }
+    assert(!prepareStore(ledger));
+    assert(Accounts(ledger).unlock("ACC1001", "0042")->balance == 1000);
+    assert(fs::exists(portable / "accounts.txt.bak"));
+    fs::remove(ledger);
+    try {
+        prepareStore(ledger);
+        assert(false && "Missing portable ledger accepted");
+    } catch (const std::runtime_error&) {}
+    const char* relative[] = {"AnchorPay", "--data-dir=local"};
+    assert(dataDirectory(2, relative, nullptr) == fs::absolute("local"));
+    for (const char* option : {"--data-dir", "--data-dir=", "--unknown"}) {
+        const char* invalid[] = {"AnchorPay", option};
+        try {
+            dataDirectory(2, invalid, folder.c_str());
+            assert(false && "Invalid option accepted");
+        } catch (const std::invalid_argument&) {}
+    }
+    assert(!fs::exists(standard));
+    std::cout << "PASS: default and portable paths, restart, recovery and invalid options\n";
+
     const auto file = folder / "accounts.txt";
     const auto temp = folder / "accounts.txt.tmp";
     const auto backup = folder / "accounts.txt.bak";
